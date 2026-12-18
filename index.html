@@ -5,12 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>血壓記錄</title>
   <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("bloodPressureTheme");
+      document.documentElement.dataset.theme =
+        savedTheme === "dark" ? "dark" : "light";
+    } catch {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
 </head>
 <body>
   <main class="app">
     <header class="app-header">
-      <p class="eyebrow">每日健康紀錄</p>
-      <h1>血壓記錄</h1>
+      <div>
+        <p class="eyebrow">每日健康紀錄</p>
+        <h1>血壓記錄</h1>
+      </div>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="切換至深色主題"
+        aria-pressed="false"
+      >
+        深色主題
+      </button>
     </header>
 
     <section class="card entry-card" aria-labelledby="entry-title">

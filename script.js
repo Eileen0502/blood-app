@@ -1,6 +1,8 @@
 const STORAGE_KEY = "bloodPressureRecords";
+const THEME_STORAGE_KEY = "bloodPressureTheme";
 
 const form = document.querySelector("#blood-pressure-form");
+const themeToggle = document.querySelector("#theme-toggle");
 const systolicInput = document.querySelector("#systolic");
 const diastolicInput = document.querySelector("#diastolic");
 const pulseInput = document.querySelector("#pulse");
@@ -11,6 +13,40 @@ const recordsList = document.querySelector("#records-list");
 const recordCount = document.querySelector("#record-count");
 
 let records = loadRecords();
+
+function getStoredTheme() {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    return savedTheme === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.textContent = isDark ? "淺色主題" : "深色主題";
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "切換至淺色主題" : "切換至深色主題"
+  );
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+let currentTheme = getStoredTheme();
+applyTheme(currentTheme);
+
+themeToggle.addEventListener("click", () => {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+  applyTheme(currentTheme);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+  } catch {
+    // The theme still applies for the current page when storage is unavailable.
+  }
+});
 
 function loadRecords() {
   try {
